@@ -450,7 +450,8 @@ class FocusApp(App[None]):
                 return
             # `focus lock` locks the whole roster; make sure it's all active.
             self.active = set(self.roster)
-            self.apply()
+            if not self.apply():
+                return
             with self.suspend():
                 print(f"\nLocking focus for {dur} (no early unlock)...\n")
                 subprocess.run([str(FOCUS_BIN), "lock", dur])

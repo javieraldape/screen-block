@@ -123,6 +123,12 @@ Because the enforcer, plist and lock file are root-owned, the tool can't casuall
 
 ---
 
+## Known limitations
+
+- **Already-open tabs/connections aren't cut off immediately.** Blocking rewrites `/etc/hosts` and flushes the *system* DNS cache, but browsers keep their own DNS cache and reuse already-open connections — neither is touched by the flush. A tab that was open (or loaded) before you blocked a site can keep working until it's reloaded or the browser's own cache/connection expires. A brand new tab or window, though, resolves fresh and gets blocked correctly. This is inherent to hosts-file blocking, not specific to this tool.
+
+---
+
 ## Uninstall
 
 Nothing is installed globally unless you copied `focus` to `/usr/local/bin` or ran a lock. To remove a stuck locked session (only possible with `sudo`, by design), wait for the timer — or, if you truly must:
